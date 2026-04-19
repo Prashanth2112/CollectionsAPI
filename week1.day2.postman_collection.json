@@ -1,0 +1,265 @@
+{
+  "info": {
+    "_postman_id": "b506cdfb-2c92-47de-8565-d8e7821aaedd",
+    "name": "week1.day2",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53937932"
+  },
+  "item": [
+    {
+      "name": "retrieve_record_from_incident_table",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "e7/b4xaS@FRE",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "admin",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://dev375247.service-now.com/api/now/table/incident",
+          "protocol": "https",
+          "host": [
+            "dev375247",
+            "service-now",
+            "com"
+          ],
+          "path": [
+            "api",
+            "now",
+            "table",
+            "incident"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "retrieve_record_from_incident_table_in_XML",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "    console.log(pm.response.headers.get('Content-Type'))\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "e7/b4xaS@FRE",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "admin",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/xml",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://dev375247.service-now.com/api/now/table/incident",
+          "protocol": "https",
+          "host": [
+            "dev375247",
+            "service-now",
+            "com"
+          ],
+          "path": [
+            "api",
+            "now",
+            "table",
+            "incident"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "retrieve_record_from_incident_table_pathvar",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Status code name has OK\", function () {\r",
+              "    pm.response.to.have.status(\"OK\");\r",
+              "});\r",
+              "\r",
+              "pm.test(\"Response format should be JSON\", function () {\r",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.contains(\"json\");\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "e7/b4xaS@FRE",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "admin",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://dev375247.service-now.com/api/now/table/:tablename",
+          "protocol": "https",
+          "host": [
+            "dev375247",
+            "service-now",
+            "com"
+          ],
+          "path": [
+            "api",
+            "now",
+            "table",
+            ":tablename"
+          ],
+          "variable": [
+            {
+              "key": "tablename",
+              "value": "incident"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "retrieve_record_from_incident_table_queryParam",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "e7/b4xaS@FRE",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "admin",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://dev375247.service-now.com/api/now/table/:tablename?sysparam limit=3&sysparm_fields=sys_id,severity,assigned_to,closed_by",
+          "protocol": "https",
+          "host": [
+            "dev375247",
+            "service-now",
+            "com"
+          ],
+          "path": [
+            "api",
+            "now",
+            "table",
+            ":tablename"
+          ],
+          "query": [
+            {
+              "key": "sysparam limit",
+              "value": "3"
+            },
+            {
+              "key": "sysparm_fields",
+              "value": "sys_id,severity,assigned_to,closed_by",
+              "type": "text"
+            }
+          ],
+          "variable": [
+            {
+              "key": "tablename",
+              "value": "incident"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "retrieve_one_record_from_incident",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "create_a_new_record_without_request_body",
+      "request": {
+        "method": "POST",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "update_record",
+      "request": {
+        "method": "PUT",
+        "header": []
+      },
+      "response": []
+    }
+  ]
+}
