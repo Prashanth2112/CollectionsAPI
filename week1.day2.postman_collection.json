@@ -7,7 +7,7 @@
   },
   "item": [
     {
-      "name": "retrieve_record_from_incident_table",
+      "name": "retrieve_record_from_incident_tablez",
       "request": {
         "auth": {
           "type": "basic",
